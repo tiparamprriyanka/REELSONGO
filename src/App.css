@@ -1,0 +1,862 @@
+/* ===============================  
+   🌐 Global Styles
+================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  /* background-color: #000; */
+   background: radial-gradient( #3B0C0D, #000000);
+  background-image: 
+    radial-gradient(circle at top, #1a0000, #000000),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+background-size: 50px 50px;
+  color: white;
+}
+
+.App {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ===============================
+   🔝 Navbar
+================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+/* Logo */
+.logo img {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  filter: brightness(1.2) contrast(1.2);
+  transition: transform 0.3s ease;
+}
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+/* Nav Links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  font-weight: 500;
+  color: #fff;
+}
+.nav-links li {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.nav-links li:hover {
+  color: #ff2b2b;
+}
+
+/* Book Now Button */
+.book-now {
+  background: #ff2b2b;
+  border: none;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+  transition: all 0.3s ease;
+}
+.book-now:hover {
+  transform: scale(1.05);
+}
+
+/* Hamburger (mobile) */
+.menu-icon {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+.bar {
+  height: 3px;
+  width: 25px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+.menu-icon.active .bar:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+.menu-icon.active .bar:nth-child(2) {
+  opacity: 0;
+}
+.menu-icon.active .bar:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+/* ===============================
+   🎬 Hero Section
+================================= */
+.hero {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  background: radial-gradient(#3B0C0D, #000);
+  color: #fff;
+  padding: 120px 20px 60px; /* padding-top fixed for navbar overlap */
+  position: relative;
+}
+
+.hero-content {
+  max-width: 900px;
+  z-index: 2;
+}
+
+.hero-content h1 {
+  font-size: 3.8rem;
+  line-height: 1.2;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.highlight {
+ /* background: radial-gradient( #3B0C0D, #000000); */
+  /* background-image: 
+    radial-gradient(circle at top, #1a0000, #000000),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  */
+  color:red;
+}
+
+.hero-content p {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.hero-buttons {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+   /* color:#ff2b2b; */
+}
+
+.primary {
+ background: #ff2b2b;
+  border: none;
+  border-radius: 30px;
+  color: white;
+  padding: 12px 30px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.primary:hover {
+  transform: scale(1.05);
+}
+
+.secondary {
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  border-radius: 30px;
+  padding: 12px 30px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+.secondary:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* ===============================
+   📊 Stats Section
+================================= */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  padding: 60px 0;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.stats h2 {
+  font-size: 2rem;
+  color: #ff2b2b;
+  margin-bottom: 5px;
+}
+
+/* ===============================
+   📱 Responsive Breakpoints
+================================= */
+
+/* Large Tablets */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 15px 40px;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+  }
+
+  .stats {
+    gap: 30px;
+  }
+}
+
+/* Tablets and Small Laptops */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    right: -100%;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    padding: 40px 0;
+    gap: 25px;
+    transition: right 0.4s ease;
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .book-now {
+    display: none;
+  }
+
+  .hero-content h1 {
+    font-size: 2.4rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .primary,
+  .secondary {
+    padding: 10px 24px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 20px;
+  }
+
+  .logo img {
+    height: 55px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.9rem;
+    line-height: 1.3;
+  }
+
+  .hero-content p {
+    font-size: 0.9rem;
+  }
+
+  .primary,
+  .secondary {
+    padding: 10px 20px;
+    font-size: 0.85rem;
+  }
+
+  .stats h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+  .hero-content h1 {
+    font-size: 1.6rem;
+  }
+  .hero-content p {
+    font-size: 0.85rem;
+  }
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+
+
+/* Page */
+.latest-creations-section {
+background: radial-gradient( #3B0C0D, #000000);
+  /* background-image: 
+    radial-gradient(circle at top, #1a0000, #000000),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px); */
+  color: #fff;
+  text-align: center;
+  padding: 80px 20px 100px;
+  min-height: 100vh;
+  /* box-sizing: border-box; */
+}
+
+.latest-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.latest-subtitle {
+  color: #cbd5e1;
+  font-size: 15px;
+  margin-bottom: 34px;
+}
+
+/* Slider wrapper gives space for arrows overlapping the slides */
+.slider-wrap {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  padding: 0 48px;
+  box-sizing: border-box;
+}
+
+/* Swiper main container */
+.latest-swiper {
+  width: 100%;
+  padding-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Each slide center alignment */
+.video-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Video card styling */
+.video-item {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  border: 4px solid rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background: var(--card-bg);
+}
+
+/* Slight hover pop */
+.video-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------------------------
+   Navigation Arrows (custom look)
+--------------------------- */
+
+/* Common arrow container */
+.latest-swiper .swiper-button-next,
+.latest-swiper .swiper-button-prev {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 35px;
+  height: 35px;
+  background-color: rgba(50, 50, 50, 0.85);
+  border-radius: 8px;
+  z-index: 20;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  opacity: 1 !important;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+  color: #ffffff !important;
+}
+
+/* Remove Swiper's default SVG background image */
+.latest-swiper .swiper-button-next,
+.latest-swiper .swiper-button-prev {
+  background-image: none !important;
+}
+
+/* Place arrows slightly overlapping slides */
+.latest-swiper .swiper-button-prev {
+  left: 14px;
+}
+
+.latest-swiper .swiper-button-next {
+  right: 14px;
+}
+
+/* Use Swiper pseudo-element for the arrow glyph - WHITE by default */
+.latest-swiper .swiper-button-next::after,
+.latest-swiper .swiper-button-prev::after {
+  color: #ffffff !important;
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+
+/* Force override Swiper's default blue color */
+.latest-swiper .swiper-button-next,
+.latest-swiper .swiper-button-prev {
+  color: #ffffff !important;
+}
+
+/* Hover effect */
+.latest-swiper .swiper-button-next:hover,
+.latest-swiper .swiper-button-prev:hover {
+  background-color: rgba(70, 70, 70, 1);
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* ---------------------------
+   Pagination (dots) - CENTERED for desktop
+--------------------------- */
+
+.latest-swiper .swiper-pagination {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10px;
+  width: auto;
+  text-align: center;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Dot (bullet) style */
+.latest-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.4;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  margin: 0 !important;
+}
+
+.latest-swiper .swiper-pagination-bullet-active {
+  transform: scale(1.2);
+  opacity: 1;
+  background: #fff;
+}
+
+/* ---------------------------
+   MOBILE: move dots OUTSIDE video (below the whole slider)
+--------------------------- */
+@media (max-width: 768px) {
+  .slider-wrap {
+    padding: 0 12px;
+  }
+
+  .latest-swiper .swiper-pagination {
+    position: static;
+    transform: none;
+    margin-top: 16px;
+    bottom: auto;
+  }
+
+  .video-item {
+    max-width: 320px;
+    border-radius: 12px;
+  }
+
+  .latest-swiper .swiper-button-prev {
+    left: 8px;
+  }
+
+  .latest-swiper .swiper-button-next {
+    right: 8px;
+  }
+}
+
+/* ===============================
+   💳 Bestsellers Section
+================================= */
+.bestsellers-section {
+  min-height: 100vh;
+  width: 100%;
+  padding: 80px 20px 100px;
+  background: radial-gradient( #3B0C0D, #000000);
+  /* background: radial-gradient( #000000); */
+  /* background-image: 
+    radial-gradient(circle at top, #1a0000, #000000),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px); */
+  /* background-size: 100% 100%, 50px 50px, 50px 50px; */
+  color: #fff;
+}
+
+.bestsellers-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.bestsellers-title {
+  font-size: 3.8rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 60px;
+  color: #fff;
+}
+
+/* ===============================
+   📋 Plans Grid
+================================= */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ===============================
+   🎴 Plan Card
+================================= */
+.plan-card {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 40px;
+  border: 1px solid rgba(255, 43, 43, 0.15);
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+.plan-card:hover {
+  border-color: rgba(255, 43, 43, 0.4);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(255, 43, 43, 0.2);
+}
+
+/* ===============================
+   🏷️ Badge
+================================= */
+.badge-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.badge {
+  background: linear-gradient(135deg, #ff6b35, #ff2b2b);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(255, 43, 43, 0.4);
+}
+
+/* ===============================
+   📝 Plan Header
+================================= */
+.plan-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.plan-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.plan-tagline {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.tagline-red {
+  color: #ff2b2b;
+}
+
+.tagline-yellow {
+  color: #fbbf24;
+}
+
+.plan-description {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ===============================
+   💰 Pricing
+================================= */
+.plan-price {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.price-amount {
+  font-size: 3.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff2b2b, #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.price-gst {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+/* ===============================
+   ✅ Features
+================================= */
+.plan-features {
+  margin-bottom: 32px;
+}
+
+.features-title {
+  color: #ff2b2b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.check-icon {
+  width: 20px;
+  height: 20px;
+  color: #ff2b2b;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feature-text {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ===============================
+   🔘 Book Button
+================================= */
+.book-button {
+  width: 100%;
+  background: linear-gradient(90deg, #ff2b2b, #ff00ff);
+  border: none;
+  border-radius: 30px;
+  color: white;
+  padding: 16px 32px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(255, 43, 43, 0.3);
+}
+
+.book-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 30px rgba(255, 43, 43, 0.5);
+}
+
+.rupee-symbol {
+  font-size: 1.1rem;
+}
+
+.arrow-icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.book-button:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* ===============================
+   📱 Responsive Design
+================================= */
+
+/* Large Tablets */
+@media (max-width: 1024px) {
+  .bestsellers-title {
+    font-size: 3rem;
+  }
+
+  .plans-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+  }
+
+  .plan-title {
+    font-size: 2.2rem;
+  }
+
+  .price-amount {
+    font-size: 3rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .bestsellers-section {
+    padding: 60px 20px 80px;
+  }
+
+  .bestsellers-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+  }
+
+  .plans-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 500px;
+  }
+
+  .plan-card {
+    padding: 32px 24px;
+  }
+
+  .plan-title {
+    font-size: 2rem;
+  }
+
+  .price-amount {
+    font-size: 2.8rem;
+  }
+}
+
+/* Mobile Phones */
+@media (max-width: 480px) {
+  .bestsellers-section {
+    padding: 50px 15px 70px;
+  }
+
+  .bestsellers-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+
+  .plans-grid {
+    gap: 25px;
+  }
+
+  .plan-card {
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+
+  .plan-title {
+    font-size: 1.8rem;
+  }
+
+  .plan-tagline {
+    font-size: 0.85rem;
+  }
+
+  .plan-description {
+    font-size: 0.9rem;
+  }
+
+  .price-amount {
+    font-size: 2.5rem;
+  }
+
+  .feature-text {
+    font-size: 0.9rem;
+  }
+
+  .book-button {
+    padding: 14px 28px;
+    font-size: 1rem;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 360px) {
+  .bestsellers-title {
+    font-size: 1.7rem;
+  }
+
+  .plan-title {
+    font-size: 1.6rem;
+  }
+
+  .price-amount {
+    font-size: 2.2rem;
+  }
+
+  .plan-card {
+    padding: 24px 16px;
+  }
+}
